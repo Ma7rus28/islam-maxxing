@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { StyleSheet, TextInput, View } from 'react-native';
+import { ReminderSettings } from '../../src/components/ReminderSettings';
 import { Button, Card, Screen, T } from '../../src/components/ui';
 import { useApp } from '../../src/state/AppProvider';
 import { useColors } from '../../src/theme';
@@ -10,6 +11,7 @@ export default function Settings() {
   return (
     <Screen>
       <Target />
+      <ReminderSettings />
       <Card>
         <T variant="heading">About and sources</T>
         <T>
