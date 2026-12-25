@@ -25,7 +25,8 @@ const fail = (id, msg) => errors.push(`${id}: ${msg}`);
 
 const arabicNorm = (s) =>
   s.replace(/[\u200e\u200f\u0640"'\u2018\u2019\u201c\u201d\u00ab\u00bb]/g, '').replace(/\s+/g, ' ').trim();
-const englishNorm = (s) => s.replace(/\s+/g, ' ').trim();
+// Double quote marks are ignored: the source often leaves them unbalanced. Words must still match exactly.
+const englishNorm = (s) => s.replace(/"/g, '').replace(/\s+/g, ' ').trim();
 
 // "Quran 2:1-3", "Sahih al-Bukhari 1, 2", "Sahih Muslim 3" (joined by ";") -> groups of keys.
 function parseSource(text) {
