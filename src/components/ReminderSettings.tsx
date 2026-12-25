@@ -51,7 +51,7 @@ export function ReminderSettings() {
   return (
     <Card>
       <Row name="Reminders" heading value={on} onChange={toggleAll} />
-      {!native ? <T variant="muted">Reminders work on iPhone only.</T> : null}
+      {!native ? <T variant="muted">The web version cannot send reminders. They need the installed iPhone app.</T> : null}
       {native && blocked ? (
         <>
           <T>
