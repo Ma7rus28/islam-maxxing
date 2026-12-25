@@ -38,6 +38,22 @@ version of Expo Go does not support this SDK yet. If the phone cannot connect, t
 - Reminders may appear under the name Expo Go. If you said no to notifications, turn them on in iPhone Settings,
   Notifications, Expo Go.
 
+## Automatic updates in Expo Go (no computer needed)
+
+Every push to `main` is tested and then published by `.github/workflows/publish.yml`. To switch it on, once:
+
+1. Create an access token at https://expo.dev/settings/access-tokens with the account that owns the Expo project.
+2. On GitHub open Settings, Secrets and variables, Actions, New repository secret. Name it `EXPO_TOKEN` and paste the token.
+   Never put the token in a file.
+3. Open the Actions tab, choose "Publish to Expo Go" and press Run workflow.
+
+Then sign in to Expo Go with the same account and open this address on the iPhone:
+
+`exp://u.expo.dev/c5a50ce2-dc77-4db6-bc1f-70497dce15e7/branch/main`
+
+It opens the newest published version. `runtimeVersion` in `app.json` must match the Expo SDK (`exposdk:58.0.0` for SDK 58),
+so change it when upgrading Expo.
+
 ## Install it as a real app (no computer needed afterwards)
 
 You need a paid [Apple Developer Program](https://developer.apple.com/programs/) membership and a free
