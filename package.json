@@ -7,7 +7,7 @@
     "start": "expo start",
     "ios": "expo start --ios",
     "web": "expo start --web",
-    "test": "TZ=America/New_York jest",
+    "test": "node scripts/verify-content.mjs && TZ=America/New_York jest",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
