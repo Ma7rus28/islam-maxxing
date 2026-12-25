@@ -1,6 +1,7 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Tabs } from 'expo-router';
 import { ComponentProps } from 'react';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useColors } from '../../src/theme';
 
 const icon = (name: ComponentProps<typeof Ionicons>['name']) =>
@@ -10,8 +11,9 @@ const icon = (name: ComponentProps<typeof Ionicons>['name']) =>
 
 export default function TabLayout() {
   const c = useColors();
+  const { bottom } = useSafeAreaInsets(); // the default bar clips the labels
   return (
-    <Tabs screenOptions={{ tabBarActiveTintColor: c.accent, tabBarInactiveTintColor: c.muted }}>
+    <Tabs screenOptions={{ tabBarActiveTintColor: c.accent, tabBarInactiveTintColor: c.muted, tabBarStyle: { height: 58 + bottom } }}>
       <Tabs.Screen name="index" options={{ title: 'Today', tabBarIcon: icon('checkbox-outline') }} />
       <Tabs.Screen name="library" options={{ title: 'Library', tabBarIcon: icon('book-outline') }} />
       <Tabs.Screen name="deal" options={{ title: 'Deal check', tabBarIcon: icon('briefcase-outline') }} />
