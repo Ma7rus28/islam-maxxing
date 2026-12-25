@@ -1,0 +1,14 @@
+{
+  "expo": {
+    "name": "Islam Maxxing",
+    "slug": "islam-maxxing",
+    "version": "1.0.0",
+    "scheme": "islam-maxxing",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "web": {
+      "output": "single"
+    },
+    "plugins": ["expo-router"]
+  }
+}

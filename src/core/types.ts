@@ -1,0 +1,9 @@
+export type TaskId = 'istighfar' | 'durood' | 'dua' | 'hadith' | 'seerah' | 'business';
+export const TASKS: TaskId[] = ['istighfar', 'durood', 'dua', 'hadith', 'seerah', 'business'];
+export type DayKey = string; // YYYY-MM-DD local
+export type Dua = { id: string; title: string; when: string; arabic: string; transliteration: string; meaning: string; source: string };
+export type Hadith = { id: string; topic: string; arabic: string; english: string; source: string; takeaway: string };
+export type Lesson = { id: string; title: string; body: string[]; takeaway: string; action?: string; sources: string[]; scholarsDiffer?: string };
+export type ReminderKind = 'dhikr' | 'dua' | 'hadith' | 'lesson';
+export type Reminder = { id: string; kind: ReminderKind; time: string /* HH:MM */; enabled: boolean };
+export type AppState = { version: 1; startDay: DayKey; done: Record<DayKey, TaskId[]>; target: number; remindersOn: boolean; reminders: Reminder[] };
