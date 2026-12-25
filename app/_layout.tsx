@@ -14,7 +14,8 @@ export default function RootLayout() {
   return (
     <AppProvider>
       <ThemeProvider value={theme}>
-        <Stack screenOptions={{ headerBackTitle: 'Back' }}>
+        {/* A set background makes the iOS bar solid, so pages start below it and never show through. */}
+        <Stack screenOptions={{ headerBackTitle: 'Back', headerTransparent: false, headerStyle: { backgroundColor: c.card } }}>
           <Stack.Screen name="(tabs)" options={{ headerShown: false, title: 'Back' }} />
         </Stack>
         <StatusBar style="auto" />
