@@ -17,7 +17,7 @@ const defaultReminders = (): Reminder[] =>
   ).map(([id, kind, time]) => ({ id, kind, time, enabled: true }));
 
 export function defaultState(today: DayKey): AppState {
-  return { version: 1, startDay: today, done: {}, target: DEFAULT_TARGET, remindersOn: false, reminders: defaultReminders() };
+  return { version: 1, startDay: today, quranFrom: today, done: {}, target: DEFAULT_TARGET, remindersOn: false, reminders: defaultReminders() };
 }
 
 type Fields = Record<string, unknown>;
@@ -65,10 +65,11 @@ function migrateReminders(raw: unknown): Reminder[] {
 export function migrate(raw: unknown, today: DayKey): AppState {
   const base = defaultState(today);
   if (!isObject(raw)) return base;
-  const { startDay, done, target, remindersOn, reminders } = raw;
+  const { startDay, quranFrom, done, target, remindersOn, reminders } = raw;
   return {
     version: 1,
     startDay: isDayKey(startDay) ? startDay : today,
+    quranFrom: isDayKey(quranFrom) ? quranFrom : today,
     done: migrateDone(done),
     target: typeof target === 'number' && Number.isInteger(target) && target > 0 ? target : base.target,
     remindersOn: remindersOn === true,

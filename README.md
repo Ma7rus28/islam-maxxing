@@ -1,6 +1,7 @@
 # Islam Maxxing
 
-A small iPhone app for a daily deen habit: 1,000 astaghfirullah and 1,000 durood (a personal target you can change), a dua,
+A small iPhone app for a daily deen habit: 1,000 astaghfirullah and 1,000 durood (a personal target you can change), a tick for
+your own Quran reading, a dua,
 a hadith, a lesson from the life of the Prophet ﷺ and a lesson on doing business by the shariah. It also has a
 "Deal check" that points out warning signs in a business deal, and daily reminders.
 
@@ -80,7 +81,7 @@ renew. Ticks and streaks made in Expo Go do not move to the installed app.
 
 ## Using it
 
-- **Today:** tick each of the six as you do it. They start fresh at midnight. Tap a title to read it.
+- **Today:** tick each of the seven as you do it. They start fresh at midnight. Tap a title to read it.
 - A missed day does not skip a seerah or business lesson: the next one appears the day after you tick the current one.
 - **Library:** read anything at any time.
 - **Deal check:** answer eight questions about a deal. It never declares a deal permissible; ask a scholar.

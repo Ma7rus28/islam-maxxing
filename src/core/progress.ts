@@ -21,7 +21,7 @@ export function toggle(s: AppState, day: DayKey, task: TaskId): AppState {
 }
 
 export function streak(s: AppState, today: DayKey): number {
-  const complete = (day: DayKey) => doneCount(s, day) === TASKS.length;
+  const complete = (day: DayKey) => TASKS.every((t) => isDone(s, day, t) || (t === 'quran' && day < s.quranFrom));
   let day = complete(today) ? today : addDays(today, -1);
   let n = 0;
   while (complete(day)) {

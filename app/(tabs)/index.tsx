@@ -34,7 +34,7 @@ export default function Today() {
         <View style={[styles.track, { backgroundColor: c.border }]}>
           <View style={[styles.fill, { backgroundColor: c.accent, width: `${(done / TASKS.length) * 100}%` }]} />
         </View>
-        {done === TASKS.length ? <T style={{ color: c.accent }}>All six done today. Alhamdulillah.</T> : null}
+        {done === TASKS.length ? <T style={{ color: c.accent }}>All seven done today. Alhamdulillah.</T> : null}
       </Card>
 
       <Card style={styles.list}>
@@ -42,6 +42,7 @@ export default function Today() {
           [
             ['istighfar', `Astaghfirullah ×${target}`],
             ['durood', `Durood ×${target}`],
+            ['quran', 'Quran with its meaning'],
           ] as const
         ).map(([task, label]) => (
           <Checkbox key={task} showLabel label={label} checked={isDone(state, today, task)} onPress={() => toggleTask(task)} />

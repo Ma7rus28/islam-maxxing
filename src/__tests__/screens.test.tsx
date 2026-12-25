@@ -51,6 +51,7 @@ const saved = async () => JSON.parse((await AsyncStorage.getItem(STORAGE_KEY))!)
 const NAMES = [
   'Astaghfirullah ×1,000',
   'Durood ×1,000',
+  'Quran with its meaning',
   'Dua of the day',
   'Hadith of the day',
   'Seerah lesson',
@@ -58,11 +59,11 @@ const NAMES = [
 ];
 
 describe('Today', () => {
-  it('shows six unticked checkboxes and the day’s content', async () => {
+  it('shows seven unticked checkboxes and the day’s content', async () => {
     await open();
-    expect(boxes()).toHaveLength(6);
+    expect(boxes()).toHaveLength(7);
     for (const name of NAMES) expect(box(name)).not.toBeChecked();
-    screen.getByText('0 of 6 done');
+    screen.getByText('0 of 7 done');
     screen.getByText('Dua title 1');
     screen.getByText('Business title 1');
   });
@@ -71,10 +72,10 @@ describe('Today', () => {
     await open();
     await press(box('Durood ×1,000'));
     expect(box('Durood ×1,000')).toBeChecked();
-    screen.getByText('1 of 6 done');
+    screen.getByText('1 of 7 done');
     expect((await saved()).done).toEqual({ '2026-05-10': ['durood'] });
     await press(box('Durood ×1,000'));
-    screen.getByText('0 of 6 done');
+    screen.getByText('0 of 7 done');
     expect((await saved()).done).toEqual({});
   });
 
@@ -84,13 +85,13 @@ describe('Today', () => {
     await first.unmount();
     await open();
     expect(box('Dua of the day')).toBeChecked();
-    screen.getByText('1 of 6 done');
+    screen.getByText('1 of 7 done');
   });
 
-  it('says so when all six are done', async () => {
+  it('says so when all seven are done', async () => {
     await open();
     for (const name of NAMES) await press(box(name));
-    screen.getByText('All six done today. Alhamdulillah.');
+    screen.getByText('All seven done today. Alhamdulillah.');
     screen.getByText('1 day streak');
   });
 
@@ -142,13 +143,13 @@ describe('storage safety', () => {
     expect(screen.queryByRole('checkbox')).toBeNull();
     expect(AsyncStorage.setItem).not.toHaveBeenCalled();
     await act(async () => resolve(null));
-    expect(boxes()).toHaveLength(6);
+    expect(boxes()).toHaveLength(7);
   });
 
   it('starts fresh from corrupt JSON', async () => {
     await AsyncStorage.setItem(STORAGE_KEY, '{oops');
     await open();
-    expect(boxes()).toHaveLength(6);
+    expect(boxes()).toHaveLength(7);
     expect((await saved()).startDay).toBe(dayKey(new Date()));
   });
 

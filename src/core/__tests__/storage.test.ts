@@ -36,6 +36,11 @@ describe('migrate', () => {
     expect(migrate(JSON.parse(JSON.stringify(saved)), today)).toEqual(saved);
   });
 
+  it('starts the Quran tick today for a state saved without it', () => {
+    const { quranFrom, ...old } = defaultState('2026-01-01');
+    expect(migrate(old, today)).toMatchObject({ startDay: '2026-01-01', quranFrom: today });
+  });
+
   it('fills missing fields and keeps the present ones', () => {
     expect(migrate({ target: 300 }, today)).toEqual({ ...defaultState(today), target: 300 });
   });

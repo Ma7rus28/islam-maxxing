@@ -44,6 +44,12 @@ describe('streak', () => {
     const s = toggle(completeDays(7, 8, 9), today, 'dua');
     expect(streak(s, today)).toBe(3);
   });
+  it('counts days from before the Quran tick existed', () => {
+    const old = completeDays(7, 8, 9, 10);
+    for (const n of [7, 8, 9]) old.done[addDays(start, n)] = TASKS.filter((t) => t !== 'quran');
+    expect(streak({ ...old, quranFrom: today }, today)).toBe(4);
+    expect(streak({ ...old, quranFrom: addDays(start, 9) }, today)).toBe(1);
+  });
   it('does not count a partly done day', () => {
     const s = toggle(completeDays(8, 9, 10), addDays(start, 9), 'dua');
     expect(streak(s, today)).toBe(1);
