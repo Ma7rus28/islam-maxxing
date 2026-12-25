@@ -47,12 +47,12 @@ a time:
 ```
 npm install
 npm run eas:login
-npm run iphone:setup
 npm run iphone:register
 npm run iphone:build
 ```
 
-- `iphone:setup` links the folder to your Expo account. Do it once.
+- The app is already linked to its Expo project (`projectId` in `app.json`). To use a different Expo account, remove that
+  value and run `npm run iphone:setup`.
 - `iphone:register` gives a link or QR code. Open it on the iPhone and install the profile, so Apple allows this phone.
 - `iphone:build` asks you to sign in to Apple and offers to create the certificates; accept. If it says the bundle
   identifier is taken, change `com.islammaxxing.app` in `app.json` to something unique and run it again.
