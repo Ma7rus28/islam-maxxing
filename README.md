@@ -38,6 +38,30 @@ version of Expo Go does not support this SDK yet. If the phone cannot connect, t
 - Reminders may appear under the name Expo Go. If you said no to notifications, turn them on in iPhone Settings,
   Notifications, Expo Go.
 
+## Install it as a real app (no computer needed afterwards)
+
+You need a paid [Apple Developer Program](https://developer.apple.com/programs/) membership and a free
+[Expo account](https://expo.dev/signup). The app is built on Expo's servers, so Windows is fine. In this folder, run one at
+a time:
+
+```
+npm install
+npm run eas:login
+npm run iphone:setup
+npm run iphone:register
+npm run iphone:build
+```
+
+- `iphone:setup` links the folder to your Expo account. Do it once.
+- `iphone:register` gives a link or QR code. Open it on the iPhone and install the profile, so Apple allows this phone.
+- `iphone:build` asks you to sign in to Apple and offers to create the certificates; accept. If it says the bundle
+  identifier is taken, change `com.islammaxxing.app` in `app.json` to something unique and run it again.
+- When it finishes, open the link on the iPhone and tap Install. If iOS asks for Developer Mode, turn it on in Settings,
+  Privacy & Security, Developer Mode.
+
+The install stops working when its Apple provisioning profile expires, normally after a year. Run `iphone:build` again to
+renew. Ticks and streaks made in Expo Go do not move to the installed app.
+
 ## Using it
 
 - **Today:** tick each of the six as you do it. They start fresh at midnight. Tap a title to read it.

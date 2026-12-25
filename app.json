@@ -9,6 +9,33 @@
     "web": {
       "output": "single"
     },
-    "plugins": ["expo-router"]
+    "plugins": [
+      "expo-router",
+      "expo-notifications",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash.png",
+          "imageWidth": 200,
+          "backgroundColor": "#FAF7F0",
+          "dark": {
+            "image": "./assets/splash-dark.png",
+            "backgroundColor": "#101613"
+          }
+        }
+      ]
+    ],
+    "icon": "./assets/icon.png",
+    "platforms": [
+      "ios",
+      "web"
+    ],
+    "ios": {
+      "bundleIdentifier": "com.islammaxxing.app",
+      "supportsTablet": false,
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    }
   }
 }

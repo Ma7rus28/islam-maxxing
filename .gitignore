@@ -1,6 +1,8 @@
-node_modules/
-.expo/
-dist/
-expo-env.d.ts
 *.tsbuildinfo
 .DS_Store
+.expo/
+android/
+dist/
+expo-env.d.ts
+ios/
+node_modules/
