@@ -45,9 +45,9 @@ export const DEAL_QUESTIONS: { id: string; question: string; flagWhen: Answer; r
   },
   {
     id: 'loss-sharing',
-    question: 'In a partnership or investment, is any side guaranteed a profit or shielded from all loss?',
+    question: 'In a partnership or investment, is anyone who puts in money promised a fixed profit, or promised their money back whatever happens?',
     flagWhen: 'yes',
-    reason: 'Partnership: profit is earned by sharing risk, so a guaranteed return is a serious problem.',
+    reason: 'Partnership: those who invest share the risk of loss, so a guaranteed return is a serious problem.',
   },
 ];
 
