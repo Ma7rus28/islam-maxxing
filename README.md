@@ -1,0 +1,85 @@
+# Islam Maxxing
+
+A small iPhone app for a daily deen habit: 1,000 astaghfirullah and 1,000 durood (a personal target you can change), a dua,
+a hadith, a lesson from the life of the Prophet ﷺ and a lesson on doing business by the shariah. It also has a
+"Deal check" that points out warning signs in a business deal, and daily reminders.
+
+It works offline, has no account and collects nothing.
+
+**The content has not yet been reviewed by a qualified scholar.** Do not rely on it for a religious ruling, and have it
+reviewed before you share or publish the app.
+
+## Put it on your iPhone
+
+You need a computer (Windows, Linux or Mac) with [Node.js](https://nodejs.org) 22 or newer, and your iPhone on the same
+Wi-Fi as the computer. You do not need a Mac or an Apple developer account.
+
+1. On the iPhone, install **Expo Go** from the App Store.
+2. On the computer, open a terminal in this folder and run:
+
+   ```
+   npm install
+   npx expo start
+   ```
+
+3. A QR code appears. Point the iPhone camera at it and open the link in Expo Go.
+4. In the app, open **Settings** and turn **Reminders** on. Allow notifications when asked.
+
+The app uses Expo SDK 58. If Expo Go says the project is incompatible, update Expo Go; if it still says so, the App Store
+version of Expo Go does not support this SDK yet. If the phone cannot connect, try `npx expo start --tunnel`.
+
+### Things to know about Expo Go
+
+- Expo Go loads the app from your computer. To open the app, `npx expo start` normally has to be running there. For an app
+  that opens on its own, it has to be built and installed separately (for example with Expo's EAS Build, which needs a
+  paid Apple developer account).
+- Reminders are stored on the phone and are planned only a little ahead (about 10 days with the standard six). Open the
+  app at least every few days to keep them coming.
+- Reminders may appear under the name Expo Go. If you said no to notifications, turn them on in iPhone Settings,
+  Notifications, Expo Go.
+
+## Using it
+
+- **Today:** tick each of the six as you do it. They start fresh at midnight. Tap a title to read it.
+- A missed day does not skip a seerah or business lesson: the next one appears the day after you tick the current one.
+- **Library:** read anything at any time.
+- **Deal check:** answer eight questions about a deal. It never declares a deal permissible; ask a scholar.
+
+## Changing the content
+
+The text is in `src/content/`: `duas.json`, `hadith.json`, `seerah.json` and `business.json`. Edit a file, then run:
+
+```
+npm test
+```
+
+The test includes a content check (`scripts/verify-content.mjs`):
+
+- Each list must have exactly 30 items, and lessons must be 3 to 5 paragraphs, 100 to 240 words.
+- Arabic and quoted English for duas and hadith must match the source text stored in `scripts/content-src.json`, word for
+  word. `...` marks a cut.
+- Every Quran, Bukhari and Muslim reference must have its entry in `scripts/content-src.json`, and every entry there must
+  be used.
+
+So to cite something new, first add its source text to `scripts/content-src.json`, copied from a trusted source and not
+typed from memory. The check proves that text matches that file; it cannot prove the file or a lesson is correct.
+
+## Sources
+
+- Quran, cited by surah and ayah. English is from the Rowwad Translation Center translation.
+- Hadith only from Sahih al-Bukhari and Sahih Muslim, cited by number. Numbering differs between editions.
+- Seerah and business lessons list their sources on each lesson, including named classical works.
+- One dua (Sayyid al-Istighfar) has the app's own English translation, and says so.
+
+Before publishing, also check that you may redistribute the translations used.
+
+## For developers
+
+```
+npm test            # content check and unit tests
+npm run typecheck
+npx expo export -p ios
+```
+
+`src/core` is plain TypeScript logic, `app/` holds the screens, `src/notify.ts` schedules the reminders. The design and
+plan are in `docs/superpowers/`.
