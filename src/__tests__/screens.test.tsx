@@ -308,3 +308,29 @@ describe('Settings', () => {
     screen.getByText(/awaiting review by a qualified scholar/i);
   });
 });
+
+describe('Stats', () => {
+  it('starts empty for a new user', async () => {
+    await open('/stats');
+    screen.getByText('0 day streak');
+    screen.getByText('Finish everything today to start a new streak.');
+    screen.getByText('Badges: 0 of 14');
+    screen.getByLabelText('10 May: nothing ticked');
+  });
+
+  it('shows a finished day as a streak, XP, a badge and a filled calendar day', async () => {
+    const today = await open('/');
+    for (const name of NAMES) await press(box(name));
+    const before = await saved();
+    await today.unmount();
+
+    await open('/stats');
+    screen.getByText('1 day streak');
+    screen.getByText('Today is done. Your streak is 1 day. Come back tomorrow to keep it going.');
+    screen.getByText('120 XP. 180 more to level 3.');
+    screen.getByLabelText('10 May: all done');
+    screen.getByLabelText('First full day, earned');
+    screen.getByText('Badges: 1 of 14');
+    expect(await saved()).toEqual(before);
+  });
+});
