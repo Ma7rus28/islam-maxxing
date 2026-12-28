@@ -2,9 +2,9 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createContext, ReactNode, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { AppState as RNAppState } from 'react-native';
 import { dayKey } from '../core/day';
-import { toggle } from '../core/progress';
+import { AddResult, addCustom, removeCustom, toggle } from '../core/progress';
 import { defaultState, migrate } from '../core/storage';
-import { AppState, DayKey, Reminder, TaskId } from '../core/types';
+import { AppState, DayKey, Reminder } from '../core/types';
 import { syncNotifications } from '../notify';
 
 export const STORAGE_KEY = 'islam-maxxing/state';
@@ -13,7 +13,10 @@ type App = {
   state: AppState;
   today: DayKey;
   ready: boolean;
-  toggleTask: (task: TaskId) => void;
+  toggleTask: (task: string) => void;
+  /** Adds the user's own tick to the Today list. */
+  addCustomTask: (label: string) => AddResult;
+  removeCustomTask: (id: string) => void;
   setTarget: (target: number) => void;
   setReminders: (reminders: Reminder[]) => void;
   setRemindersOn: (on: boolean) => void;
@@ -47,6 +50,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [resumed, setResumed] = useState(0);
   // False until a successful read, so saved data is never overwritten unseen.
   const canSave = useRef(false);
+  // The latest state, so an add can report its result straight away.
+  const stateRef = useRef(state);
+  stateRef.current = state;
 
   useEffect(() => {
     AsyncStorage.getItem(STORAGE_KEY).then(
@@ -85,11 +91,21 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   const actions = useMemo(
     () => ({
-      toggleTask: (task: TaskId) => {
+      toggleTask: (task: string) => {
         const day = now();
         setToday(day);
         setState((s) => toggle(s, day, task));
       },
+      addCustomTask: (label: string) => {
+        const id = `c-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
+        const { state: next, result } = addCustom(stateRef.current, label, now(), id);
+        if (result === 'added') {
+          stateRef.current = next;
+          setState(next);
+        }
+        return result;
+      },
+      removeCustomTask: (id: string) => setState((s) => removeCustom(s, id)),
       setTarget: (target: number) => setState((s) => ({ ...s, target })),
       setReminders: (reminders: Reminder[]) => setState((s) => ({ ...s, reminders })),
       setRemindersOn: (remindersOn: boolean) => setState((s) => ({ ...s, remindersOn })),

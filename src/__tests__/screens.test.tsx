@@ -262,6 +262,47 @@ describe('Settings', () => {
     screen.getByText('Saved.');
   });
 
+  const addTick = async (value: string) => {
+    await fireEvent.changeText(screen.getByLabelText('New checklist item'), value);
+    await press(screen.getByRole('button', { name: 'Add to checklist' }));
+  };
+
+  it('adds your own checklist item to Today, ticks it and removes it', async () => {
+    const app = await open('/settings');
+    await addTick('  Pray   Tahajjud ');
+    screen.getByText('Added to Today.');
+    expect((await saved()).custom).toEqual([expect.objectContaining({ label: 'Pray Tahajjud', from: '2026-05-10' })]);
+    await addTick('pray tahajjud');
+    screen.getByText('That is already on your list.');
+    await addTick('   ');
+    screen.getByText('Type what you want to tick off each day.');
+
+    await app.unmount();
+    const today = await open('/');
+    expect(boxes()).toHaveLength(8);
+    screen.getByText('0 of 8 done');
+    await press(box('Pray Tahajjud'));
+    expect(box('Pray Tahajjud')).toBeChecked();
+    screen.getByText('1 of 8 done');
+
+    await today.unmount();
+    await open('/settings');
+    await press(screen.getByRole('button', { name: 'Remove Pray Tahajjud' }));
+    const after = await saved();
+    expect(after.custom).toEqual([]);
+    expect(after.done).toEqual({});
+  });
+
+  it('says so when all eight are done, own item included', async () => {
+    const app = await open('/settings');
+    await addTick('Walk 30 minutes');
+    await app.unmount();
+    await open('/');
+    for (const name of [...NAMES, 'Walk 30 minutes']) await press(box(name));
+    screen.getByText('All eight done today. Alhamdulillah.');
+    screen.getByText('1 day streak');
+  });
+
   it('says the content awaits scholar review', async () => {
     await open('/settings');
     screen.getByText(/awaiting review by a qualified scholar/i);

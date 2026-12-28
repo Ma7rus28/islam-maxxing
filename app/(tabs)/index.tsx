@@ -2,8 +2,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { Link } from 'expo-router';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { Card, Checkbox, Screen, T } from '../../src/components/ui';
-import { doneCount, isDone, streak } from '../../src/core/progress';
-import { TASKS } from '../../src/core/types';
+import { doneCount, isDone, streak, totalCount } from '../../src/core/progress';
 import { KINDS, LABELS, todaysItem } from '../../src/library';
 import { useApp } from '../../src/state/AppProvider';
 import { useColors } from '../../src/theme';
@@ -17,6 +16,7 @@ export default function Today() {
   const days = streak(state, today);
   const [year, month, date] = today.split('-').map(Number);
   const target = state.target.toLocaleString('en-US');
+  const total = totalCount(state);
 
   return (
     <Screen>
@@ -25,16 +25,16 @@ export default function Today() {
           {new Date(year, month - 1, date).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}
         </T>
         <View style={styles.summary}>
-          <T variant="title">{`${done} of ${TASKS.length} done`}</T>
+          <T variant="title">{`${done} of ${total} done`}</T>
           <View style={styles.streak}>
             <Ionicons name="flame" size={22} color={c.gold} />
             <T variant="heading">{`${days} day streak`}</T>
           </View>
         </View>
         <View style={[styles.track, { backgroundColor: c.border }]}>
-          <View style={[styles.fill, { backgroundColor: c.accent, width: `${(done / TASKS.length) * 100}%` }]} />
+          <View style={[styles.fill, { backgroundColor: c.accent, width: `${(done / total) * 100}%` }]} />
         </View>
-        {done === TASKS.length ? <T style={{ color: c.accent }}>All seven done today. Alhamdulillah.</T> : null}
+        {done === total ? <T style={{ color: c.accent }}>{`All ${inWords(total)} done today. Alhamdulillah.`}</T> : null}
       </Card>
 
       <Card style={styles.list}>
@@ -46,6 +46,9 @@ export default function Today() {
           ] as const
         ).map(([task, label]) => (
           <Checkbox key={task} showLabel label={label} checked={isDone(state, today, task)} onPress={() => toggleTask(task)} />
+        ))}
+        {state.custom.map(({ id, label }) => (
+          <Checkbox key={id} showLabel label={label} checked={isDone(state, today, id)} onPress={() => toggleTask(id)} />
         ))}
       </Card>
 
@@ -69,6 +72,9 @@ export default function Today() {
     </Screen>
   );
 }
+
+const WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
+const inWords = (n: number) => WORDS[n] ?? String(n);
 
 const styles = StyleSheet.create({
   summary: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 8 },

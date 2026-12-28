@@ -1,5 +1,5 @@
 import { addDays } from '../day';
-import { dailyIndex, doneCount, isDone, lessonIndex, streak, toggle } from '../progress';
+import { addCustom, dailyIndex, doneCount, isDone, lessonIndex, removeCustom, streak, toggle, totalCount } from '../progress';
 import { defaultState } from '../storage';
 import { AppState, TASKS } from '../types';
 
@@ -86,5 +86,41 @@ describe('lessonIndex', () => {
   });
   it('starts again after the last lesson', () => {
     expect(lessonIndex(completeDays(0, 1, 2), today, 'seerah', 3)).toBe(0);
+  });
+});
+
+describe('own checklist items', () => {
+  const day = '2026-05-10';
+  const base = (): AppState => ({ ...defaultState('2026-05-01') });
+
+  it('adds, counts, ticks and removes an item', () => {
+    const { state, result } = addCustom(base(), '  Walk  ', day, 'c-1');
+    expect(result).toBe('added');
+    expect(state.custom).toEqual([{ id: 'c-1', label: 'Walk', from: day }]);
+    expect(totalCount(state)).toBe(TASKS.length + 1);
+    const ticked = toggle(toggle(state, day, 'c-1'), day, 'dua');
+    expect(doneCount(ticked, day)).toBe(2);
+    const removed = removeCustom(ticked, 'c-1');
+    expect(removed.custom).toEqual([]);
+    expect(removed.done).toEqual({ [day]: ['dua'] });
+  });
+
+  it('refuses empty, duplicate and too many items', () => {
+    expect(addCustom(base(), '   ', day, 'c-1').result).toBe('empty');
+    const one = addCustom(base(), 'Walk', day, 'c-1').state;
+    expect(addCustom(one, 'WALK', day, 'c-2').result).toBe('duplicate');
+    let s = base();
+    for (let i = 0; i < 20; i++) s = addCustom(s, `Item ${i}`, day, `c-${i}`).state;
+    expect(addCustom(s, 'One more', day, 'c-x').result).toBe('full');
+  });
+
+  it('keeps past streak days that were complete before the item was added', () => {
+    const today = '2026-05-10';
+    let s = base();
+    for (const n of [-2, -1, 0]) s.done[addDays(today, n)] = [...TASKS];
+    s = addCustom(s, 'Walk', today, 'c-1').state;
+    expect(streak(s, today)).toBe(2);
+    s = toggle(s, today, 'c-1');
+    expect(streak(s, today)).toBe(3);
   });
 });

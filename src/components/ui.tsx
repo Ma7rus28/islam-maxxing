@@ -64,11 +64,12 @@ export function Checkbox(props: { label: string; checked: boolean; onPress: () =
   );
 }
 
-export function Button({ title, onPress, quiet }: { title: string; onPress: () => void; quiet?: boolean }) {
+export function Button({ title, onPress, quiet, label }: { title: string; onPress: () => void; quiet?: boolean; label?: string }) {
   const c = useColors();
   return (
     <Pressable
       accessibilityRole="button"
+      accessibilityLabel={label}
       onPress={onPress}
       style={[styles.button, { borderColor: c.accent, backgroundColor: quiet ? 'transparent' : c.accent }]}
     >

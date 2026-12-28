@@ -36,6 +36,26 @@ describe('migrate', () => {
     expect(migrate(JSON.parse(JSON.stringify(saved)), today)).toEqual(saved);
   });
 
+  it('keeps valid own checklist items and their ticks, and drops bad ones', () => {
+    const raw = {
+      ...defaultState('2026-01-01'),
+      custom: [
+        { id: 'c-1', label: ' Walk ', from: '2026-03-01' },
+        { id: 'c-1', label: 'Copy', from: '2026-03-01' },
+        { id: 'bad id', label: 'X', from: '2026-03-01' },
+        { id: 'c-2', label: '', from: '2026-03-01' },
+        { id: 'c-3', label: 'Read', from: 'soon' },
+      ],
+      done: { '2026-03-02': ['c-1', 'c-2', 'dua', 'bad id'] },
+    };
+    const s = migrate(raw, today);
+    expect(s.custom).toEqual([
+      { id: 'c-1', label: 'Walk', from: '2026-03-01' },
+      { id: 'c-3', label: 'Read', from: today },
+    ]);
+    expect(s.done).toEqual({ '2026-03-02': ['dua', 'c-1'] });
+  });
+
   it('starts the Quran tick today for a state saved without it', () => {
     const { quranFrom, ...old } = defaultState('2026-01-01');
     expect(migrate(old, today)).toMatchObject({ startDay: '2026-01-01', quranFrom: today });
