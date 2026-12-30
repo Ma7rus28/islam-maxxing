@@ -124,3 +124,8 @@ npx expo export -p ios
 
 `src/core` is plain TypeScript logic, `app/` holds the screens, `src/notify.ts` schedules the reminders. The design and
 plan are in `docs/superpowers/`.
+
+## License
+
+The code is under the [MIT License](LICENSE). Third-party texts, including the Quran and hadith translations in
+`src/content/` and `scripts/content-src.json`, are not covered by it and keep their own terms.
